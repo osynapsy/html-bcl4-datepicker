@@ -18,8 +18,7 @@ class DatePicker extends AbstractComponent
 {
     private $datePickerId;
     private $dateComponent;
-    protected $defaultValue;
-    protected $dibledDates = [];
+    protected $defaultValue;    
 
     public function __construct($id, $format = 'DD/MM/YYYY')
     {
@@ -74,9 +73,6 @@ class DatePicker extends AbstractComponent
     {
         if (!empty($this->defaultValue) && empty($this->getTextBox()->getValue())) {
             $this->getTextBox()->setValue($this->defaultValue);
-        }
-        if (!empty($this->disabledDates)) {
-            $this->attribute('data-disabled-dates', json_encode($this->disabledDates));
         }
     }
 
@@ -153,6 +149,6 @@ class DatePicker extends AbstractComponent
 
     public function setDisabledDates(array $datesArray)
     {
-        $this->disabledDates = $datesArray;
+        $this->getTextBox()->attribute('data-disabled-dates', json_encode($list));
     }
 }
