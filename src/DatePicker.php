@@ -147,7 +147,7 @@ class DatePicker extends AbstractComponent
         return $this;
     }
 
-    public function setDisabledDates(array $datesArray)
+    public function setDisabledDates(array $list)
     {
         $this->getTextBox()->attribute('data-disabled-dates', json_encode($list));
     }
