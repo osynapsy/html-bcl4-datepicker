@@ -19,16 +19,18 @@ class DatePicker extends AbstractComponent
     private $datePickerId;
     private $dateComponent;
     protected $defaultValue;
+    protected $dibledDates = [];
 
     public function __construct($id, $format = 'DD/MM/YYYY')
     {
         parent::__construct('div', $id.'_datepicker');
         $this->datePickerId = $id;
-        $this->requireCss('lib/bootstrap-datetimejs-4.17.37/bootstrap-datetimejs.css');
         $this->requireJs('lib/momentjs-2.17.1/moment.js');
+        $this->requireCss('lib/bootstrap-datetimejs-4.17.37/bootstrap-datetimejs.css');
         $this->requireJs('lib/bootstrap-datetimejs-4.17.37/bootstrap-datetimejs.js');
         $this->requireJs('bcl4/datepicker/script.js');
         $this->addClass('input-group');
+        $this->attribute('data-init', 'BclDatePicker.initComponent');
         $this->dateComponent = $this->add($this->fieldDateBoxFactory($id));
         $this->add($this->iconFactory());
         $this->setFormat($format);
@@ -72,6 +74,9 @@ class DatePicker extends AbstractComponent
     {
         if (!empty($this->defaultValue) && empty($this->getTextBox()->getValue())) {
             $this->getTextBox()->setValue($this->defaultValue);
+        }
+        if (!empty($this->disabledDates)) {
+            $this->attribute('data-disabled-dates', json_encode($this->disabledDates));
         }
     }
 
@@ -144,5 +149,10 @@ class DatePicker extends AbstractComponent
     {
         $this->getTextBox()->setSmallSize();
         return $this;
+    }
+
+    public function setDisabledDates(array $datesArray)
+    {
+        $this->disabledDates = $datesArray;
     }
 }
